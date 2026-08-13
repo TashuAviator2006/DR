@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <title>Dragon Service v1.6</title>
+  <style>
+    body {
+      background-color: #0d0d0d;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      margin-top: 20px;
+      color: #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+    .form-container {
+      max-width: 500px;
+      margin: 20px auto;
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #00f;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      text-align: left;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      margin-bottom: 15px;
+    }
+    .submit-btn {
+      background: #00f;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 25px;
+      font-size: 16px;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 20px #00f;
+    }
+    .premium-label {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 600px;
+      margin: 40px auto;
+    }
+    .panel {
+      background: #1a1a1a;
+      border: 2px solid #ff0000;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 15px #ff0000;
+    }
+    .panel h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #0ff;
+    }
+    .panel p {
+      margin: 5px 0;
+      font-size: 16px;
+    }
+    .generate-btn {
+      background: #ff0080;
+      border: none;
+      border-radius: 8px;
+      padding: 15px 30px;
+      font-size: 18px;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 20px #ff0080;
+      margin-top: 20px;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dragon Service</h1>
+
+  <!-- Manual Upload Form -->
+  <div class="form-container">
+    <form id="signalForm">
+      <label for="odd">ODD Value:</label>
+      <input type="text" id="odd" name="odd" placeholder="e.g. x17.54" required>
+      
+      <label for="time">TIME:</label>
+      <input type="text" id="time" name="time" placeholder="e.g. 10:07 PM" required>
+      
+      <button type="submit" class="submit-btn">Upload Signal</button>
+    </form>
+    <div class="premium-label">DRAGON PREMIUM SIGNAL</div>
+  </div>
+
+  <!-- Signal Display -->
+  <div class="container" id="signalContainer">
+    <!-- Panels will be added here dynamically -->
+  </div>
+
+  <button class="generate-btn">GENERATE</button>
+  <div class="footer">v1.6 • Dragon Service • Locked • next set in 24m 56s</div>
+
+  <script>
+    const form = document.getElementById('signalForm');
+    const container = document.getElementById('signalContainer');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const odd = document.getElementById('odd').value;
+      const time = document.getElementById('time').value;
+
+      const panel = document.createElement('div');
+      panel.className = 'panel';
+      panel.innerHTML = `<h2>ODD ${odd}</h2><p>TIME ${time}</p>`;
+
+      container.appendChild(panel);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
